@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orçamento de Pintura, Instalação e Elétrica</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        /* Estilos personalizados e animações */
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            background-color: #f3f4f6; /* Cor de fundo mais clara */
+        }
+        .service-item-wrapper {
+            transition: all 0.3s ease-in-out;
+            transform-origin: top;
+        }
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fade-in-up 0.5s ease-out forwards;
+        }
+        .error-border {
+            border-color: #e11d48 !important; /* Vermelho mais vibrante para erro */
+        }
+        .materials-section, .electrical-section {
+            display: none;
+            animation: fade-in-up 0.5s ease-out forwards;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6; /* Azul de foco mais destacado */
+            box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+        }
+        button {
+            transition: all 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-3xl transform transition-all duration-300 hover:scale-102">
+        <h1 class="text-3xl font-bold text-center mb-6 text-gray-800">Orçamento de Serviços</h1>
+
+        <form id="budgetForm" class="space-y-6">
+
+            <div class="service-item-wrapper space-y-4">
+                <div class="flex space-x-4 items-end">
+                    <div class="flex-1">
+                        <label class="block text-lg font-medium text-gray-700 mb-2">Tipo de Serviço:</label>
+                        <select id="main-service-select" class="servico-select mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-lg">
+                            <option value="">Selecione o Serviço Principal</option>
+                            <option value="pintura">Pintura (Mão de Obra e Materiais)</option>
+                            <option value="eletrica">Instalação e Reparo Elétrico</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="painting-section" class="materials-section p-6 bg-gray-50 rounded-lg border-l-4 border-indigo-300">
+                <h3 class="text-xl font-semibold mb-4 text-indigo-700">Pintura e Materiais</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-md font-medium text-gray-700 mb-1">Mão de Obra de Parede (m²): R$ 22,00</label>
+                        <input type="number" name="mao-obra-parede" placeholder="Metragem (m²)" class="service-input block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm">
+                    </div>
+                    <div>
+                        <label class="block text-md font-medium text-gray-700 mb-1">Mão de Obra de Teto (m²): R$ 28,00</label>
+                        <input type="number" name="mao-obra-teto" placeholder="Metragem (m²)" class="service-input block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm">
+                    </div>
+                    <div>
+                        <label class="block text-md font-medium text-gray-700 mb-1">Pintura de Porta (por unidade): R$ 60,00</label>
+                        <input type="number" name="pintura-porta" placeholder="Quantidade" class="service-input block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm">
+                    </div>
+                    <div>
+                        <label class="block text-md font-medium text-gray-700 mb-1">Pintura de Janela (por unidade): R$ 50,00</label>
+                        <input type="number" name="pintura-janela" placeholder="Quantidade" class="service-input block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm">
+                    </div>
+                </div>
+
+                <div class="mt-6 space-y-4">
+                    <h4 class="text-lg font-semibold text-gray-700">Materiais</h4>
+                    <div>
+                        <label class="block text-md font-medium text-gray-700 mb-1">Tinta Suvinil (18L): R$ 410,00</label>
+                        <input type="number" name="tinta-suvinil" placeholder="Quantidade" class="material-input block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm">
+                    </div>
+                    <div>
+                        <label class="block text-md font-medium text-gray-700 mb-1">Tinta Coral (18L): R$ 400,00</label>
+                        <input type="number" name="tinta-coral" placeholder="Quantidade" class="material-input block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm">
+                    </div>
+                     <div>
+                        <label class="block text-md font-medium text-gray-700 mb-1">Tinta para Teto (18L): R$ 190,00</label>
+                        <input type="number" name="tinta-teto" placeholder="Quantidade" class="material-input block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm">
+                    </div>
+                    <div>
+                        <label class="block text-md font-medium text-gray-700 mb-1">Massa Corrida (15kg): R$ 80,00</label>
+                        <input type="number" name="massa-corrida" placeholder="Quantidade" class="material-input block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm">
+                    </div>
+                </div>
+            </div>
+
+            <div id="electrical-section" class="electrical-section p-6 bg-gray-50 rounded-lg border-l-4 border-yellow-300">
+                <h3 class="text-xl font-semibold mb-4 text-yellow-700">Serviços Elétricos e Reparos</h3>
+                <div class="space-y-4">
+                    <div class="flex space-x-4">
+                        <div class="flex-1">
+                            <label class="block text-md font-medium text-gray-700 mb-1">Instalação de Tomada/Interruptor: R$ 85,00</label>
+                            <input type="number" name="tomada-interruptor" placeholder="Quantidade" class="electrical-input block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm">
+                        </div>
+                        <div class="flex-1">
+                            <label class="block text-md font-medium text-gray-700 mb-1">Instalação de Chuveiro Elétrico: R$ 160,00</label>
+                            <input type="number" name="chuveiro-eletrico" placeholder="Quantidade" class="electrical-input block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm">
+                        </div>
+                    </div>
+                     <div class="flex space-x-4">
+                        <div class="flex-1">
+                            <label class="block text-md font-medium text-gray-700 mb-1">Troca de Disjuntor: R$ 130,00</label>
+                            <input type="number" name="disjuntor" placeholder="Quantidade" class="electrical-input block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm">
+                        </div>
+                        <div class="flex-1">
+                            <label class="block text-md font-medium text-gray-700 mb-1">Reparo em Fiação: R$ 320,00</label>
+                            <input type="number" name="reparo-fiacao" placeholder="Quantidade" class="electrical-input block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm">
+                        </div>
+                     </div>
+                </div>
+            </div>
+
+            <div>
+                <label for="desconto" class="block text-lg font-medium text-gray-700 mb-2">Desconto (%) ou Valor (R$):</label>
+                <input type="text" id="desconto" name="desconto" placeholder="Ex: 10% ou 50"
+                       class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-lg">
+            </div>
+
+            <div class="flex space-x-4">
+                <button type="submit" class="w-full bg-indigo-600 text-white py-3 px-6 rounded-md text-xl font-semibold hover:bg-indigo-700 focus:ring-indigo-500 focus:ring-offset-2">
+                    Calcular Orçamento
+                </button>
+                <button type="button" id="downloadPdfButton" class="w-full bg-red-600 text-white py-3 px-6 rounded-md text-xl font-semibold hover:bg-red-700 focus:ring-red-500 focus:ring-offset-2 hidden">
+                    Baixar PDF
+                </button>
+            </div>
+        </form>
+
+        <div id="resultado" class="mt-8 p-6 bg-indigo-50 rounded-lg border-l-4 border-indigo-500 hidden animate-fade-in-up">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Resumo do Orçamento:</h2>
+            <div id="resumoServicos" class="space-y-2 mb-4"></div>
+            <p class="text-lg text-gray-600 mb-2 font-medium" id="valorBruto"></p>
+            <p class="text-lg text-red-500 mb-2 font-medium" id="valorDesconto"></p>
+            <p class="text-4xl font-bold text-indigo-700" id="valorTotal">R$ 0,00</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const budgetForm = document.getElementById('budgetForm');
+            const mainServiceSelect = document.getElementById('main-service-select');
+            const paintingSection = document.getElementById('painting-section');
+            const electricalSection = document.getElementById('electrical-section');
+            const descontoInput = document.getElementById('desconto');
+            const resultadoDiv = document.getElementById('resultado');
+            const resumoServicosDiv = document.getElementById('resumoServicos');
+            const valorBrutoSpan = document.getElementById('valorBruto');
+            const valorDescontoSpan = document.getElementById('valorDesconto');
+            const valorTotalSpan = document.getElementById('valorTotal');
+            const downloadPdfButton = document.getElementById('downloadPdfButton');
+
+            const { jsPDF } = window.jspdf;
+
+            // Preços de referência (atualizados com portas e janelas)
+            const precosMaoDeObra = {
+                'mao-obra-parede': 22.00, // por m²
+                'mao-obra-teto': 28.00, // por m²
+                'pintura-porta': 60.00, // por unidade
+                'pintura-janela': 50.00 // por unidade
+            };
+            const precosMateriais = {
+                'tinta-suvinil': 410.00,
+                'tinta-coral': 400.00,
+                'tinta-teto': 190.00,
+                'massa-corrida': 80.00
+            };
+            const precosEletrica = {
+                'tomada-interruptor': 85.00,
+                'chuveiro-eletrico': 160.00,
+                'disjuntor': 130.00,
+                'reparo-fiacao': 320.00
+            };
+
+            // Evento para exibir/ocultar seções
+            mainServiceSelect.addEventListener('change', () => {
+                paintingSection.style.display = 'none';
+                electricalSection.style.display = 'none';
+
+                if (mainServiceSelect.value === 'pintura') {
+                    paintingSection.style.display = 'block';
+                } else if (mainServiceSelect.value === 'eletrica') {
+                    electricalSection.style.display = 'block';
+                }
+            });
+
+            budgetForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                let custoBruto = 0;
+                let servicosDetalhes = [];
+                let isValid = true;
+
+                // Limpa bordas de erro e oculta o resultado para cada novo cálculo
+                const allInputs = document.querySelectorAll('input, select');
+                allInputs.forEach(input => input.classList.remove('error-border'));
+                resultadoDiv.classList.add('hidden');
+                downloadPdfButton.classList.add('hidden');
+
+                const servicoPrincipal = mainServiceSelect.value;
+                if (!servicoPrincipal) {
+                    mainServiceSelect.classList.add('error-border');
+                    alert('Por favor, selecione um tipo de serviço.');
+                    return;
+                }
+
+                if (servicoPrincipal === 'pintura') {
+                    let hasInput = false;
+                    const pinturaInputs = paintingSection.querySelectorAll('.service-input');
+                    pinturaInputs.forEach(input => {
+                        const valor = parseFloat(input.value) || 0;
+                        if (valor > 0) {
+                            hasInput = true;
+                            const nome = input.name.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+                            const custo = valor * precosMaoDeObra[input.name];
+                            const unidade = (input.name.includes('parede') || input.name.includes('teto')) ? 'm²' : 'unidade(s)';
+                            servicosDetalhes.push({ nome: `${nome} (${valor} ${unidade})`, valor: custo });
+                            custoBruto += custo;
+                        }
+                    });
+
+                    const materialInputs = paintingSection.querySelectorAll('.material-input');
+                    materialInputs.forEach(input => {
+                        const quantidade = parseFloat(input.value) || 0;
+                        if (quantidade > 0 && precosMateriais.hasOwnProperty(input.name)) {
+                            hasInput = true;
+                            const nome = input.name.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+                            const custo = quantidade * precosMateriais[input.name];
+                            servicosDetalhes.push({ nome: `${nome} (x${quantidade})`, valor: custo });
+                            custoBruto += custo;
+                        }
+                    });
+
+                    if (!hasInput) {
+                        isValid = false;
+                        paintingSection.querySelectorAll('input').forEach(input => input.classList.add('error-border'));
+                        alert('Por favor, preencha pelo menos um campo para pintura.');
+                        return;
+                    }
+
+                } else if (servicoPrincipal === 'eletrica') {
+                    let hasInput = false;
+                    const electricalInputs = electricalSection.querySelectorAll('.electrical-input');
+                    electricalInputs.forEach(input => {
+                        const quantidade = parseFloat(input.value) || 0;
+                        if (quantidade > 0) {
+                            hasInput = true;
+                            const nome = input.name.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+                            const custo = quantidade * precosEletrica[input.name];
+                            servicosDetalhes.push({ nome: `${nome} (x${quantidade})`, valor: custo });
+                            custoBruto += custo;
+                        }
+                    });
+                    if (!hasInput) {
+                        isValid = false;
+                        electricalSection.querySelectorAll('input').forEach(input => input.classList.add('error-border'));
+                        alert('Por favor, adicione pelo menos um serviço elétrico.');
+                        return;
+                    }
+                }
+
+                if (!isValid) {
+                    return;
+                }
+
+                // Cálculo de desconto
+                const descontoRaw = descontoInput.value;
+                let valorDesconto = 0;
+                if (descontoRaw.includes('%')) {
+                    const percentual = parseFloat(descontoRaw.replace('%', ''));
+                    if (!isNaN(percentual) && percentual > 0) {
+                        valorDesconto = custoBruto * (percentual / 100);
+                    }
+                } else {
+                    const valor = parseFloat(descontoRaw);
+                    if (!isNaN(valor) && valor > 0) {
+                        valorDesconto = valor;
+                    }
+                }
+
+                const custoTotal = custoBruto - valorDesconto;
+
+                // Atualização da UI
+                resumoServicosDiv.innerHTML = '';
+                servicosDetalhes.forEach(detalhe => {
+                    const p = document.createElement('p');
+                    p.textContent = `${detalhe.nome}: R$ ${detalhe.valor.toFixed(2).replace('.', ',')}`;
+                    resumoServicosDiv.appendChild(p);
+                });
+
+                valorBrutoSpan.textContent = `Valor Bruto: R$ ${custoBruto.toFixed(2).replace('.', ',')}`;
+                if (valorDesconto > 0) {
+                    valorDescontoSpan.textContent = `Desconto: - R$ ${valorDesconto.toFixed(2).replace('.', ',')}`;
+                    valorDescontoSpan.classList.remove('hidden');
+                } else {
+                    valorDescontoSpan.classList.add('hidden');
+                }
+                valorTotalSpan.textContent = `Total: R$ ${custoTotal.toFixed(2).replace('.', ',')}`;
+
+                resultadoDiv.classList.remove('hidden');
+                downloadPdfButton.classList.remove('hidden');
+            });
+
+            // Geração de PDF
+            downloadPdfButton.addEventListener('click', () => {
+                const doc = new jsPDF();
+                const date = new Date().toLocaleDateString('pt-BR');
+
+                doc.setFontSize(22);
+                doc.text("Orçamento de Serviços", 10, 20);
+
+                doc.setFontSize(12);
+                doc.text(`Data: ${date}`, 10, 30);
+
+                let yPos = 40;
+                const addLine = (text) => {
+                    doc.text(text, 10, yPos);
+                    yPos += 8;
+                };
+
+                const servicoPrincipal = mainServiceSelect.value;
+                
+                if (servicoPrincipal === 'pintura') {
+                    addLine('');
+                    addLine("--- Serviços de Pintura e Materiais ---");
+                    
+                    const pinturaInputs = paintingSection.querySelectorAll('.service-input');
+                    pinturaInputs.forEach(input => {
+                        const valor = parseFloat(input.value) || 0;
+                        if (valor > 0) {
+                            const nome = input.name.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+                            const custo = valor * precosMaoDeObra[input.name];
+                            const unidade = (input.name.includes('parede') || input.name.includes('teto')) ? 'm²' : 'unidade(s)';
+                            addLine(`${nome}: R$ ${custo.toFixed(2).replace('.', ',')} (${valor} ${unidade})`);
+                        }
+                    });
+
+                    const materialInputs = paintingSection.querySelectorAll('.material-input');
+                    materialInputs.forEach(input => {
+                        const quantidade = parseFloat(input.value) || 0;
+                        if (quantidade > 0 && precosMateriais.hasOwnProperty(input.name)) {
+                            const nome = input.name.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+                            const custo = quantidade * precosMateriais[input.name];
+                            addLine(`${nome}: R$ ${custo.toFixed(2).replace('.', ',')} (x${quantidade})`);
+                        }
+                    });
+                } else if (servicoPrincipal === 'eletrica') {
+                    addLine('');
+                    addLine("--- Serviços Elétricos e Reparos ---");
+                    const electricalInputs = electricalSection.querySelectorAll('.electrical-input');
+                    electricalInputs.forEach(input => {
+                        const quantidade = parseFloat(input.value) || 0;
+                        if (quantidade > 0) {
+                            const nome = input.name.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+                            const custo = quantidade * precosEletrica[input.name];
+                            addLine(`${nome}: R$ ${custo.toFixed(2).replace('.', ',')} (x${quantidade})`);
+                        }
+                    });
+                }
+
+                addLine('');
+                addLine("--- Resumo Financeiro ---");
+                addLine(valorBrutoSpan.textContent);
+                if (!valorDescontoSpan.classList.contains('hidden')) {
+                    addLine(valorDescontoSpan.textContent);
+                }
+                addLine('');
+                doc.setFontSize(16);
+                addLine(valorTotalSpan.textContent);
+                doc.setFontSize(12);
+                addLine('');
+                addLine("Obrigado pela preferência!");
+
+                doc.save("orcamento.pdf");
+            });
+        });
+    </script>
+</body>
+</html>
