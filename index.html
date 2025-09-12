@@ -79,6 +79,14 @@
                         <label class="block text-md font-medium text-gray-700 mb-1">Pintura de Janela (por unidade): R$ 50,00</label>
                         <input type="number" name="pintura-janela" placeholder="Quantidade" class="service-input block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm">
                     </div>
+                     <div>
+                        <label class="block text-md font-medium text-gray-700 mb-1">Pintura de Portão (m²): R$ 70,00</label>
+                        <input type="number" name="pintura-portao" placeholder="Metragem (m²)" class="service-input block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm">
+                    </div>
+                     <div>
+                        <label class="block text-md font-medium text-gray-700 mb-1">Pintura de Grades (m²): R$ 65,00</label>
+                        <input type="number" name="pintura-grades" placeholder="Metragem (m²)" class="service-input block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm">
+                    </div>
                 </div>
 
                 <div class="mt-6 space-y-4">
@@ -169,12 +177,14 @@
 
             const { jsPDF } = window.jspdf;
 
-            // Preços de referência (atualizados com portas e janelas)
+            // Preços de referência (atualizados com portas, janelas, portões e grades)
             const precosMaoDeObra = {
                 'mao-obra-parede': 22.00, // por m²
                 'mao-obra-teto': 28.00, // por m²
                 'pintura-porta': 60.00, // por unidade
-                'pintura-janela': 50.00 // por unidade
+                'pintura-janela': 50.00, // por unidade
+                'pintura-portao': 70.00, // por m²
+                'pintura-grades': 65.00 // por m²
             };
             const precosMateriais = {
                 'tinta-suvinil': 410.00,
@@ -230,7 +240,7 @@
                             hasInput = true;
                             const nome = input.name.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
                             const custo = valor * precosMaoDeObra[input.name];
-                            const unidade = (input.name.includes('parede') || input.name.includes('teto')) ? 'm²' : 'unidade(s)';
+                            const unidade = (input.name.includes('parede') || input.name.includes('teto') || input.name.includes('portao') || input.name.includes('grades')) ? 'm²' : 'unidade(s)';
                             servicosDetalhes.push({ nome: `${nome} (${valor} ${unidade})`, valor: custo });
                             custoBruto += custo;
                         }
@@ -347,7 +357,7 @@
                         if (valor > 0) {
                             const nome = input.name.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
                             const custo = valor * precosMaoDeObra[input.name];
-                            const unidade = (input.name.includes('parede') || input.name.includes('teto')) ? 'm²' : 'unidade(s)';
+                            const unidade = (input.name.includes('parede') || input.name.includes('teto') || input.name.includes('portao') || input.name.includes('grades')) ? 'm²' : 'unidade(s)';
                             addLine(`${nome}: R$ ${custo.toFixed(2).replace('.', ',')} (${valor} ${unidade})`);
                         }
                     });
